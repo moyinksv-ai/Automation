@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Magic Threader Pro</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- ══════════════════════════════════════
+         HEADER
+    ══════════════════════════════════════ -->
+    <header class="header">
+      <div class="header-brand">
+        <span class="header-crown" aria-hidden="true">👑</span>
+        <div>
+          <div class="header-title">Magic Threader Pro</div>
+          <div class="header-subtitle">Thread Engine v1.0</div>
+        </div>
+      </div>
+      <span class="header-badge" data-tip="No premium required">FREE</span>
+    </header>
+
+    <!-- ══════════════════════════════════════
+         PERSONA SELECTOR
+    ══════════════════════════════════════ -->
+    <section class="persona-section" aria-label="Persona mode selector">
+      <span class="section-label">Mode</span>
+      <div class="persona-tabs" role="tablist" aria-label="Thread persona">
+
+        <button
+          class="persona-tab active"
+          role="tab"
+          data-persona="savage"
+          aria-selected="true"
+          aria-label="Savage mode — aggressive, punchy threads"
+          data-tip="One-liner hooks. ALL CAPS emphasis."
+        >
+          <span class="tab-icon" aria-hidden="true">🔥</span>
+          <span class="tab-label">SAVAGE</span>
+        </button>
+
+        <button
+          class="persona-tab"
+          role="tab"
+          data-persona="educational"
+          aria-selected="false"
+          aria-label="Educational mode — structured, numbered threads"
+          data-tip="Numbered lists. Logical structure."
+        >
+          <span class="tab-icon" aria-hidden="true">🧠</span>
+          <span class="tab-label">EDUCATE</span>
+        </button>
+
+        <button
+          class="persona-tab"
+          role="tab"
+          data-persona="story"
+          aria-selected="false"
+          aria-label="Story mode — narrative, scene-based threads"
+          data-tip="Scene-based. Emotional arcs."
+        >
+          <span class="tab-icon" aria-hidden="true">📖</span>
+          <span class="tab-label">STORY</span>
+        </button>
+
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         INPUT PANEL
+    ══════════════════════════════════════ -->
+    <section class="input-panel" aria-label="Thread content input">
+      <span class="section-label">Your Content</span>
+
+      <div class="textarea-wrap">
+        <textarea
+          id="thread-input"
+          name="thread-input"
+          placeholder="Paste your raw text here. The engine will slice it into a thread — semantically, never mid-word or mid-number..."
+          aria-label="Thread content"
+          spellcheck="true"
+          autocorrect="on"
+          autocomplete="off"
+        ></textarea>
+
+        <div class="textarea-meta" aria-live="polite" aria-atomic="true">
+          <span class="meta-stat" id="char-stat">
+            <span aria-hidden="true">✦</span>
+            <strong id="char-count">0</strong>&nbsp;chars
+          </span>
+          <span class="meta-stat" id="tweet-stat">
+            <span aria-hidden="true">🧵</span>
+            <strong id="tweet-count">0</strong>&nbsp;tweets est.
+          </span>
+          <span class="meta-stat" id="word-stat">
+            <strong id="word-count">0</strong>&nbsp;words
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         OPTIONS ROW
+    ══════════════════════════════════════ -->
+    <div class="options-row" role="group" aria-label="Thread options">
+
+      <!-- Numbering Toggle -->
+      <label class="toggle-wrap" for="numbering-toggle" aria-label="Auto-number tweets">
+        <span class="toggle-switch">
+          <input
+            type="checkbox"
+            id="numbering-toggle"
+            name="numbering"
+            checked
+            aria-checked="true"
+            role="switch"
+          />
+          <span class="toggle-slider" aria-hidden="true"></span>
+        </span>
+        <span class="toggle-label">1/n Labels</span>
+      </label>
+
+      <!-- Hook Toggle -->
+      <label class="toggle-wrap" for="hook-toggle" aria-label="Auto-generate opening hook">
+        <span class="toggle-switch">
+          <input
+            type="checkbox"
+            id="hook-toggle"
+            name="hook"
+            aria-checked="false"
+            role="switch"
+          />
+          <span class="toggle-slider" aria-hidden="true"></span>
+        </span>
+        <span class="toggle-label">Auto Hook</span>
+      </label>
+
+      <!-- Delay Selector -->
+      <div class="delay-wrap" aria-label="Delay between tweets">
+        <label for="delay-select">⏱</label>
+        <select id="delay-select" name="delay" aria-label="Posting delay">
+          <option value="800">0.8s</option>
+          <option value="1200" selected>1.2s</option>
+          <option value="1800">1.8s</option>
+          <option value="2500">2.5s</option>
+          <option value="3500">3.5s</option>
+        </select>
+      </div>
+
+    </div>
+
+    <!-- ══════════════════════════════════════
+         ACTION BUTTONS
+    ══════════════════════════════════════ -->
+    <div class="action-row" role="group" aria-label="Thread actions">
+
+      <button
+        class="btn btn-slice"
+        id="btn-slice"
+        aria-label="Slice text into thread"
+        data-tip="Semantic slice — never mid-word"
+        disabled
+      >
+        <span aria-hidden="true">⚡</span>
+        Slice Thread
+      </button>
+
+      <button
+        class="btn btn-fire"
+        id="btn-fire"
+        aria-label="Fire thread into X composer"
+        data-tip="Inject into X tab"
+        disabled
+      >
+        <span aria-hidden="true">👑</span>
+        Fire It
+      </button>
+
+      <button
+        class="btn btn-clear"
+        id="btn-clear"
+        aria-label="Clear all content"
+        data-tip="Clear everything"
+      >
+        <span aria-hidden="true">✕</span>
+      </button>
+
+    </div>
+
+    <div class="divider" role="separator" aria-hidden="true"></div>
+
+    <!-- ══════════════════════════════════════
+         PREVIEW PANEL
+    ══════════════════════════════════════ -->
+    <section class="preview-panel" aria-label="Thread preview">
+      <div class="preview-header">
+        <span class="section-label">Preview</span>
+        <span class="preview-count-badge" id="preview-badge" aria-live="polite">0 tweets</span>
+      </div>
+
+      <!-- Progress track (shown during fire) -->
+      <div class="progress-track hidden" id="progress-track" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+
+      <!-- Tweet cards render here -->
+      <div class="preview-list" id="preview-list" role="list" aria-label="Sliced tweets preview">
+        <div class="preview-empty" id="preview-empty" role="listitem">
+          <span aria-hidden="true">🧵</span>
+          Paste your content above,<br/>then hit <strong>Slice Thread</strong>.
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         STATUS BAR
+    ══════════════════════════════════════ -->
+    <div
+      class="status-bar idle"
+      id="status-bar"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+    >
+      <span class="status-dot" id="status-dot" aria-hidden="true"></span>
+      <span class="status-text" id="status-text">Ready. Paste content to begin.</span>
+    </div>
+
+    <!-- ══════════════════════════════════════
+         FOOTER
+    ══════════════════════════════════════ -->
+    <footer class="footer" aria-label="Extension info">
+      <p class="footer-text">
+        Built for <strong>kings</strong> who don't pay for premium &nbsp;·&nbsp; MV3
+      </p>
+    </footer>
+
+  </div><!-- /#app -->
+
+  <script src="popup.js"></script>
+</body>
+</html>
